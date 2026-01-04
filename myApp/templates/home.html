@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            background: #f2f3f5;
+            color: #222;
+            height: 100%;
+        }
+        a{
+            text-decoration: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .link a {
+            margin: 0 12px;
+            font-weight: 600;
+            color: #000;
+            transition: 0.3s;
+        }
+
+        .link a:hover {
+            color: #00e5ff;
+        }
+
+        .logout {
+            background-color: #ff4d4d;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .fullBody {
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero {
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .hero h4 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .addStu {
+            position: fixed;
+            right: 30px;
+            top: 110px;
+            background: linear-gradient(135deg, #ff9100, #ff6d00);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .addStu:hover {
+            transform: scale(1.05);
+        }
+
+        .tablePosition {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #f7f7f7;
+            color: #333;
+            padding: 14px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            background-color: #ffffff;
+            color: #444;
+            border-bottom: 1px solid #e6e6e6;
+            padding: 14px;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background-color: #f1f1f1;
+        }
+
+        .studentEdit {
+            color: #007bff;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .studentEdit:hover {
+            color: #1de9b6;
+            text-decoration: underline;
+        }
+
+        td[colspan] {
+            padding: 25px;
+            font-style: italic;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <img src="" alt="logo">
+        </div>
+        <div class="link">
+            <a href="{% url 'home' %}">Students</a>
+            <a href="{% url 'teacherPage' %}">Teachers</a>
+        </div>
+        <div>
+            <a class="logout" href="{% url 'logout_View' %}">Log Out</a>
+        </div>
+    </div>
+    <div class="fullBody">
+        <a class="addStu" href="{% url 'adder' %}">Add Student +</a>
+        <div class="hero">
+            <div>
+                <h4>No Of Student: {{ total }}</h4>
+            </div>
+            <div class="tablePosition">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>NAME</th>
+                    <th>ROLL NO</th>
+                    <th>PERCENTAGE</th>
+                    <th>GRADE</th>
+                    <th>ROLE</th>
+                    {% if total %}
+                        <th>EDIT</th>
+                        <th>REMOVE</th>
+                    {% endif %}
+                </tr>
+                {% for stu in students %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{stu.name}}</td>
+                    <td>{{stu.roll}}</td>
+                    <td>{{stu.Percentage}}</td>
+                    <td>{{stu.grade}}</td>
+                    <td>{{stu.role}}</td>
+                    {% if total %}
+                        <td><a href="{% url 'updateStudent' 'student' stu.id %}" class="studentEdit">Edit</a></td>
+                        <td><a href="{% url 'deleteStudent' 'student' stu.id %}" class="studentEdit">Delete</a></td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">No student data found</td>
+                </tr>
+                {% endfor %}
+            </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

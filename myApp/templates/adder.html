@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Person</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f3f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            position: relative;
+            background-color: #ffffff;
+            width: 420px;
+            padding: 60px 40px 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .buttons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+        }
+
+        .tab {
+            margin-top: 0;
+            flex: 1;
+            width: 210px;
+            padding: 15px 0;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background-color: #f5f5f5;
+            color: #444;
+            transition: background 0.3s;
+        }
+
+        .FormAdder {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        form h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 14px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            color: #333;
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #0056d2;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class = "card">
+        <div class="buttons">
+            <div><button type="button" id="stuButton" class="tab">Student</button></div>
+            <div><button type="button" id="teaButton" class="tab">Teacher</button></div>
+        </div>
+        
+        <div class="FormAdder">
+            <form method="POST" action="" id="TeacherForm">
+                <h2>Add Teacher</h2>
+                {% csrf_token %}
+                <input type="text" placeholder="Teacher Name" name="teacherName" required>
+                <input type="text" placeholder="Subject Name" name="subject" required>
+                <input type="file" name="image" accept="image/*">
+                <button type="submit" name="form_type" value="teacher">Add</button>
+            </form>
+            <form method="POST" action="" id="StudentForm">
+                <h2>Add Student</h2>
+                {% csrf_token %}
+                <input type="text" placeholder="Student Name" name="studentName" required>
+                <input type="text" placeholder="Roll No" name="rollno" required>
+                <input type="number" placeholder="Percentage" min="1" max="100" name="percentage">
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit" name="form_type" value="student">Add</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        var stu = true
+        student_Form = document.getElementById("StudentForm")
+        teacher_Form = document.getElementById("TeacherForm")
+        student_Button = document.getElementById("stuButton")
+        teacher_Button = document.getElementById("teaButton")
+
+        function toggleForm(){
+            if(stu) {
+                teacher_Form.style.display = "none";
+                student_Form.style.display = "flex";
+                teacher_Button.style.borderBottom = "0px"
+                student_Button.style.borderBottom = "2px solid black"
+                student_Button.style.background = "#b2b2b2"
+                teacher_Button.style.background = "#f0f0f0"
+            }
+            else {
+                teacher_Form.style.display = "flex";
+                student_Form.style.display = "none";
+                student_Button.style.borderBottom = "0px"
+                teacher_Button.style.borderBottom = "2px solid black"
+                student_Button.style.background = "#f0f0f0"
+                teacher_Button.style.background = "#b2b2b2"
+            }
+        }
+        toggleForm()
+        student_Button.addEventListener("click", () => {
+            stu = true;
+            toggleForm()
+        })
+        teacher_Button.addEventListener("click", () => {
+            stu = false;
+            toggleForm()
+        })
+
+    </script>
+</body>
+</html>

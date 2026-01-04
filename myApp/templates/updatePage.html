@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Person</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f2f3f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            width: 420px;
+            align-items: center;
+            padding: 60px 40px 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .card h2{
+            padding-bottom: 20px;
+        }
+        .card p{
+            padding-top: 10px;
+        }
+
+        #RegisterForm {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-top: 15px;
+            font-size: 14px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            color: #333;
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        a{
+            text-decoration: none;
+            font-size: small;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            width: 100%;
+        }
+        button:hover {
+            background: #0056d2;
+        }
+    </style>
+</head>
+<body>
+    <div class = "card">
+        <div class="FormAdder">
+            <form method="POST" action="" id="StudentForm">
+                <h2>Update Student</h2>
+                {% csrf_token %}
+                <input type="text" placeholder="Student Name" name="studentName" value="{{stu.name}}" required>
+                <input type="text" placeholder="Roll No" name="rollno" value="{{stu.roll}}" required>
+                <input type="number" placeholder="Percentage" min="1" max="100" name="percentage" value="{{stu.Percentage}}" required>
+                <input type="file" name="image" accept="image/*" required>
+                <button type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
