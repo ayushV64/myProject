@@ -10,29 +10,29 @@ from .models.teacher import Teacher
 @login_required(login_url='/login/')
 def home(request):
     students = Student.objects.filter(user = request.user)
-    data = []
+    serialized_students = []
     
     total_students = len(students)
     for s in students:
-        data.append(s.get_data())
+        serialized_students.append(s.get_data())
 
     context = {
-        'students': data,
+        'students': serialized_students,
         'total': total_students
     }
 
     return render(request, "home.html", context) 
 
-def teacherView(request):
+def teacher_view(request):
     teachers = Teacher.objects.filter(user = request.user)
-    data = []
-    total_students = len(teachers)
+    serialized_teachers = []
+    total_teachers = len(teachers)
     for t in teachers:
-        data.append(t.get_data())
+        serialized_teachers.append(t.get_data())
 
     context={
-        'teachers': data,
-        'total': total_students
+        'teachers': serialized_teachers,
+        'total': total_teachers
     }
 
     return render(request, "teacher.html", context)
@@ -41,74 +41,74 @@ def adder(request):
     if request.method == "POST":
         form_type = request.POST.get("form_type")
         if form_type == "teacher":
-            teacherName = request.POST.get("teacherName")
+            teacher_name = request.POST.get("teacherName")
             subject = request.POST.get("subject")
 
-            tea, created = Teacher.objects.get_or_create(
+            teacher_instance, created = Teacher.objects.get_or_create(
                 user = request.user,
-                name = teacherName,
+                name = teacher_name,
                 subject = subject
             )
-            tea.save()
+            teacher_instance.save()
             return redirect("teacherPage")
 
         else:
-            studentName = request.POST.get("studentName")
-            rollNo = request.POST.get("rollno")
+            student_name = request.POST.get("studentName")
+            roll_number = request.POST.get("rollno")
             percentage = request.POST.get("percentage")
-            profilePic = request.FILES.get("image")
+            profile_pic = request.FILES.get("image")
 
-            stu, created = Student.objects.get_or_create(
+            student_instance, created = Student.objects.get_or_create(
                 user = request.user,
-                name = studentName,
-                roll_No = rollNo,
+                name = student_name,
+                roll_number = roll_number,
                 percentage = percentage,
-                image = profilePic,
+                image = profile_pic,
             )
-            stu.save()
+            student_instance.save()
             return redirect("home")
 
     return render(request, "adder.html")
 
 def update(request, role, id):
     if role == "student":
-        obj = Student.objects.get(id = id)
+        instance = Student.objects.get(id = id)
     elif role == "teacher":
-        obj = Teacher.objects.get(id = id)
+        instance = Teacher.objects.get(id = id)
     else:
         return redirect("home")
     
     if request.method == "POST":
         if role == "student":
             name = request.POST.get('studentName')
-            rollNo = request.POST.get('rollno')
+            roll_number = request.POST.get('rollno')
             percentage = request.POST.get('percentage')
 
-            obj.name = name
-            obj.roll_No = rollNo
-            obj.percentage = percentage
+            instance.name = name
+            instance.roll_number = roll_number
+            instance.percentage = percentage
         else:
             name = request.POST.get('teacherName')
             subject = request.POST.get('subject')
 
-            obj.name = name
-            obj.subject = subject
-        profilePic = request.FILES.get('image')
-        if profilePic:
-            obj.image = profilePic
+            instance.name = name
+            instance.subject = subject
+        profile_pic = request.FILES.get('image')
+        if profile_pic:
+            instance.image = profile_pic
 
-        obj.save()
+        instance.save()
         return redirect("home")
 
-    return render(request, "updatePage.html", {"stu": obj})
+    return render(request, "updatePage.html", {"instance": instance})
 
-def deleteStudent(request, role, id):
+def delete_instance(request, role, id):
     if role == "student":
-        DeleteStudentObject = Student.objects.get(id = id)
-        DeleteStudentObject.delete()
+        student_instance = Student.objects.get(id = id)
+        student_instance.delete()
     else:
-        DeleteTeacherObject = Teacher.objects.get(id = id)
-        DeleteTeacherObject.delete()
+        teacher_instance = Teacher.objects.get(id = id)
+        teacher_instance.delete()
     
     return redirect("home")
 
@@ -118,17 +118,17 @@ def register(request):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
-        password2 = request.POST.get('confirmPassword')
+        confirm_password = request.POST.get('confirmPassword')
         
         if User.objects.filter(username = username).exists():
             messages.error(request, "User already exist!")
             return render(request, "registerPage.html")
-        if password != password2:
+        if password != confirm_password:
             messages.error(request, "Passwords do not match")
             return render(request, "register.html")
 
         # User.objects.create_user(username = username, password = password)
-        request.session['sessionData'] = {
+        request.session['session_data'] = {
             "username": username,
             "email": email,
             "password": password,
@@ -139,17 +139,17 @@ def register(request):
 
     return render(request, "registerPage.html")
 
-def ProfilePicView(request):
+def profile_pic_view(request):
     if request.method == "POST":
-        data = request.session['sessionData']
+        session_data = request.session['session_data']
         image = request.FILES.get('image')
         user = User.objects.create_user(
-            username = data["username"],
-            email = data["email"],
-            password = data["password"]
+            username = session_data["username"],
+            email = session_data["email"],
+            password = session_data["password"]
         )
 
-        del request.session["sessionData"]
+        del request.session["session_data"]
         return redirect("loginPage")
 
     return render(request, "ProfileImage.html")
@@ -172,6 +172,6 @@ def login_page(request):
     return render(request, "login.html")
 
 
-def logoutView(request):
+def logout_view(request):
     logout(request)
     return redirect("loginPage")

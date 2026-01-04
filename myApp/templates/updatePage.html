@@ -91,9 +91,9 @@
             <form method="POST" action="" id="StudentForm">
                 <h2>Update Student</h2>
                 {% csrf_token %}
-                <input type="text" placeholder="Student Name" name="studentName" value="{{stu.name}}" required>
-                <input type="text" placeholder="Roll No" name="rollno" value="{{stu.roll}}" required>
-                <input type="number" placeholder="Percentage" min="1" max="100" name="percentage" value="{{stu.Percentage}}" required>
+                <input type="text" placeholder="Student Name" name="studentName" value="{{instance.name}}" required>
+                <input type="text" placeholder="Roll No" name="rollno" value="{{instance.roll_number}}" required>
+                <input type="number" placeholder="Percentage" min="1" max="100" name="percentage" value="{{instance.percentage}}" required>
                 <input type="file" name="image" accept="image/*" required>
                 <button type="submit">Update</button>
             </form>

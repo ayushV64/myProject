@@ -9,10 +9,10 @@ class Teacher(Person):
     
     def get_data(self):
         return {
-            "id":self.id,
+            "id": self.id,
             "name": self.name,
-            "subject" : self.subject,
-            "role" : self.get_role(),
+            "subject": self.subject,
+            "role": self.get_role(),
         }
 
     def __str__(self):
